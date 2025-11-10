@@ -1,0 +1,185 @@
+/* 1. This rule fixes layout issues caused by padding */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Reset and layout */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #222;
+  font-family: 'Poppins', sans-serif;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Auth Page Wrapper */
+.auth-page {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  /* 2. REMOVED justify-content and align-items from here */
+  /* This lets the panels fill the screen */
+}
+
+/* Left side (form section) */
+.left-panel {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f9fafc;
+  min-width: 50%;
+  /* Added padding for smaller screens and overflow */
+  padding: 2rem;
+  overflow-y: auto; /* Allows form to scroll if screen is too small */
+}
+
+/* Right side (gradient section) */
+.right-panel {
+  flex: 1;
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  padding: 2rem;
+}
+
+.right-panel .overlay {
+  max-width: 400px;
+}
+
+.right-panel h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.right-panel p {
+  font-size: 1rem;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+/* Center form card */
+.auth-form {
+  background-color: #fff;
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Form content styling */
+.auth-form h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #444;
+  margin-bottom: 6px;
+}
+
+/* Because of the 'box-sizing' rule at the top,
+  width: 100% + padding 10px will NOT break the layout.
+*/
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #2575fc;
+  box-shadow: 0 0 5px rgba(37, 117, 252, 0.3);
+  outline: none;
+}
+
+/* Buttons */
+.auth-button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #2575fc, #6a11cb);
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.auth-button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+}
+
+/* Switch links */
+.auth-switch {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #000000;
+}
+
+.auth-switch a {
+  color: #2575fc;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .auth-page {
+    flex-direction: column;
+  }
+
+  .left-panel,
+  .right-panel {
+    flex: none;
+    width: 100%;
+    /* Let's use min-height for content */
+    min-height: 50vh; 
+    height: auto;
+  }
+
+  /* Make sure the form doesn't touch the edges */
+  .left-panel {
+    padding: 2rem 1rem;
+  }
+
+  .auth-form {
+    margin: 0; /* No auto margin needed */
+    max-width: 420px;
+  }
+}
+
+/* Your error message style (if you have one) */
+.auth-error {
+  color: #D8000C;
+  background-color: #FFD2D2;
+  border: 1px solid #D8000C;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
